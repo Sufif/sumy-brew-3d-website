@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky: #a9d0f2;
+  --color-cream: #fff1d6;
+  --color-peach: #f5b98d;
+  --color-wood: #8b5e3c;
+  --color-caramel: #b98254;
+  --color-grass: #91b86a;
+  --color-cloud: #fff9f0;
+  --color-gold: #f7c77b;
+  --color-lavender: #c9b8e8;
+  --color-night: #202b4a;
+  --color-ink: #4a2e1b;
+  --font-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Pacifico", "Brush Script MT", cursive;
+}
+
+:root {
+  --hero-ink: #4a2e1b;
+  --hero-ink-soft: #6b4a33;
+  --hero-haze: rgba(255, 249, 240, 0.55);
+  --pin-bg: rgba(255, 249, 240, 0.92);
+  --pin-ink: #4a2e1b;
+}
+
+html.night {
+  --hero-ink: #fff1d6;
+  --hero-ink-soft: #e6d8f2;
+  --hero-haze: rgba(32, 43, 74, 0.55);
+  --pin-bg: rgba(32, 43, 74, 0.88);
+  --pin-ink: #fff1d6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #cfe3f6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  overflow-x: hidden;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid #f7c77b;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.hero-text {
+  color: var(--hero-ink);
+  transition: color 1.2s ease;
+}
+
+.hero-text-soft {
+  color: var(--hero-ink-soft);
+  transition: color 1.2s ease;
+}
+
+.hero-haze {
+  background: radial-gradient(ellipse at 30% 50%, var(--hero-haze), transparent 68%);
+  transition: background 1.2s ease;
+}
+
+/* 3D island pins (drei Html) */
+.island-pin {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 94, 60, 0.25);
+  background: var(--pin-bg);
+  color: var(--pin-ink);
+  box-shadow: 0 8px 24px -8px rgba(74, 46, 27, 0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s ease, opacity 0.4s ease, background 0.3s ease;
+  backdrop-filter: blur(6px);
+}
+.island-pin:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: #f7c77b;
+  color: #4a2e1b;
+}
+.island-pin[data-active="true"] {
+  background: #f7c77b;
+  color: #4a2e1b;
+}
+
+/* Animations */
+@keyframes drift {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(110%); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(260%); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px) scaleX(1); }
+  40% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-14px) scaleX(1.4); }
+}
+
+.animate-bob { animation: bob 6s ease-in-out infinite; }
+.animate-drift { animation: drift 40s linear infinite; }
+.animate-steam { animation: steam 3s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-bob, .animate-drift, .animate-steam { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
